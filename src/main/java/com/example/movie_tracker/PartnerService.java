@@ -15,18 +15,24 @@ public class PartnerService {
 
     public PartnerService(@Value("${PARTNER_API_URL:}") String url) {
         this.url = url;
+
         var factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(Duration.ofSeconds(5));
         factory.setReadTimeout(Duration.ofSeconds(10));
-        this.client = RestClient.builder().requestFactory(factory).build();
+
+        this.client = RestClient.builder()
+                .requestFactory(factory)
+                .build();
     }
 
-
-    public List<PartnerMovie> fetch() {
+    public List<PartnerBook> fetch() {
         if (url.isBlank()) return null;
+
         try {
-            return client.get().uri(url).retrieve()
-                    .body(new ParameterizedTypeReference<List<PartnerMovie>>() {});
+            return client.get()
+                    .uri(url)
+                    .retrieve()
+                    .body(new ParameterizedTypeReference<List<PartnerBook>>() {});
         } catch (Exception e) {
             return null;
         }

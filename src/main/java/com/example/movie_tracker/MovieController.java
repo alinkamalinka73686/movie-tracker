@@ -1,5 +1,7 @@
 package com.example.movie_tracker;
+
 import java.util.List;
+import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -7,10 +9,13 @@ import org.springframework.web.server.ResponseStatusException;
 @RestController
 @RequestMapping("/api/movies")
 public class MovieController {
-    private final MovieRepository repo;
 
-    public MovieController(MovieRepository repo) {
+    private final MovieRepository repo;
+    private final BookService bookService;
+
+    public MovieController(MovieRepository repo, BookService bookService) {
         this.repo = repo;
+        this.bookService = bookService;
     }
 
     @GetMapping
@@ -41,5 +46,10 @@ public class MovieController {
     public void delete(@PathVariable Long id) {
         one(id);
         repo.deleteById(id);
+    }
+
+    @GetMapping("/partner-books")
+    public List<Map> partnerBooks() {
+        return bookService.getBooks();
     }
 }

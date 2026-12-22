@@ -24,7 +24,7 @@ public class WebController {
     public String index(Model model) {
         model.addAttribute("movies", repo.findAll());
         model.addAttribute("movie", new Movie());
-        model.addAttribute("partnerMovies", partner.fetch());
+        model.addAttribute("partnerBooks", partner.fetch());
         return "index";
     }
 
@@ -32,7 +32,7 @@ public class WebController {
     public String edit(@PathVariable Long id, Model model) {
         model.addAttribute("movies", repo.findAll());
         model.addAttribute("movie", repo.findById(id).orElseThrow());
-        model.addAttribute("partnerMovies", partner.fetch());
+        model.addAttribute("partnerBooks", partner.fetch());
         return "index";
     }
 
