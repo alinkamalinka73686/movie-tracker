@@ -8,9 +8,11 @@ import org.springframework.web.bind.annotation.*;
 @Controller
 public class WebController {
     private final MovieRepository repo;
+    private final PartnerService partner;
 
-    public WebController(MovieRepository repo) {
+    public WebController(MovieRepository repo, PartnerService partner) {
         this.repo = repo;
+        this.partner = partner;
     }
 
     @InitBinder
@@ -22,6 +24,7 @@ public class WebController {
     public String index(Model model) {
         model.addAttribute("movies", repo.findAll());
         model.addAttribute("movie", new Movie());
+        model.addAttribute("partnerMovies", partner.fetch());
         return "index";
     }
 
@@ -29,6 +32,7 @@ public class WebController {
     public String edit(@PathVariable Long id, Model model) {
         model.addAttribute("movies", repo.findAll());
         model.addAttribute("movie", repo.findById(id).orElseThrow());
+        model.addAttribute("partnerMovies", partner.fetch());
         return "index";
     }
 

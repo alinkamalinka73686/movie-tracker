@@ -34,5 +34,17 @@
         </td>
     </tr>
 </table>
+<h2>Partner movies</h2>
+<p th:if="${partnerMovies == null}">Partner API is currently unavailable.</p>
+<table th:if="${partnerMovies != null}" border="1" cellpadding="5">
+    <tr><th>Title</th><th>Director</th><th>Year</th><th>Genre</th><th>Watched</th></tr>
+    <tr th:each="p : ${partnerMovies}">
+        <td th:text="${p.title}"></td>
+        <td th:text="${p.director}"></td>
+        <td th:text="${p.year}"></td>
+        <td th:text="${p.genre}"></td>
+        <td th:text="${p.watched} ? 'Yes' : 'No'"></td>
+    </tr>
+</table>
 </body>
 </html>
