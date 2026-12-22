@@ -1,7 +1,9 @@
+
 package com.example.movie_tracker;
 
 import java.util.List;
 import java.util.Map;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -26,7 +28,8 @@ public class MovieController {
     @GetMapping("/{id}")
     public Movie one(@PathVariable Long id) {
         return repo.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+                .orElseThrow(() ->
+                        new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
     @PostMapping
@@ -49,7 +52,7 @@ public class MovieController {
     }
 
     @GetMapping("/partner-books")
-    public List<Map> partnerBooks() {
+    public List<Map<String, Object>> partnerBooks() {
         return bookService.getBooks();
     }
 }
