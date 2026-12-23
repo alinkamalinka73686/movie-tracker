@@ -1,13 +1,12 @@
-```html
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Movie & Book Tracker</title>
+    <title>Movie &amp; Book Tracker</title>
 </head>
 <body>
 
-<h1>Movie & Book Tracker</h1>
+<h1>Movie &amp; Book Tracker</h1>
 
 <!-- Add or Edit Movie -->
 <form th:action="@{/save}" method="post">
@@ -53,7 +52,6 @@
         <td th:text="${m.year}"></td>
         <td th:text="${m.genre}"></td>
         <td th:text="${m.watched} ? 'Yes' : 'No'"></td>
-
         <td>
             <a th:href="@{/edit/{id}(id=${m.id})}">Edit</a>
 
@@ -76,16 +74,19 @@
     <tr>
         <th>Title</th>
         <th>Author</th>
-        <th>ISBN</th>
+        <th>Year</th>
+        <th>Genre</th>
+        <th>Status</th>
     </tr>
 
     <tr th:each="p : ${partnerBooks}">
         <td th:text="${p.title}"></td>
         <td th:text="${p.author}"></td>
-        <td th:text="${p.isbn}"></td>
+        <td th:text="${p.year}"></td>
+        <td th:text="${p.genre}"></td>
+        <td th:text="${p.status}"></td>
     </tr>
 </table>
 
 </body>
 </html>
-```
