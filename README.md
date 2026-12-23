@@ -200,3 +200,7 @@ Requirements: Java 21 and PostgreSQL.
 Local data (Our Movies) and external data (Partner Books):
 
 ![Movie Tracker with local and partner data](screenshot.png)
+
+## Screenshots
+
+![Movie Tracker](screenshot.png)
